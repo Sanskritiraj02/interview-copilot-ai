@@ -2,8 +2,8 @@
 
 An AI-powered **Windows Desktop Application** (Electron + React + Tailwind + Monaco Editor + Python FastAPI + SQLite) and **Live Web Companion** designed for Computer Science students, freshers, and job seekers preparing for technical, coding, OOP, and behavioral interviews.
 
-- **Live Web App (Free Access):** [https://sanskritiraj.github.io/interview-copilot-ai/](https://sanskritiraj.github.io/interview-copilot-ai/)
-- **Windows Desktop Installer (.exe):** Available in [GitHub Releases](https://github.com/SanskritiRaj/interview-copilot-ai/releases/latest)
+- **Live Web App (Free Access):** [https://sanskritiraj02.github.io/interview-copilot-ai/](https://sanskritiraj02.github.io/interview-copilot-ai/)
+- **Windows Desktop Installer (.exe):** Available in [GitHub Releases](https://github.com/Sanskritiraj02/interview-copilot-ai/releases/latest)
 
 ## Core Features
 

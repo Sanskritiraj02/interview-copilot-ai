@@ -195,7 +195,7 @@ async def generate_ai_answer(
                 api_key.strip(),
                 chosen_model,
                 extra_headers={
-                    "HTTP-Referer": "https://sanskritiraj.github.io/interview-copilot-ai",
+                    "HTTP-Referer": "https://sanskritiraj02.github.io/interview-copilot-ai",
                     "X-Title": "Interview Copilot AI",
                 },
             )
