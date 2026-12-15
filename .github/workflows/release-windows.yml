@@ -1,0 +1,41 @@
+name: Build & Release Windows Desktop App (.exe)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install root & frontend dependencies
+        run: |
+          npm install
+          npm --prefix frontend install
+
+      - name: Build Windows NSIS & Portable .exe
+        run: npm run build:win
+
+      - name: Publish Release Artifacts
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name == 'main' && 'v1.0.0' || github.ref_name }}
+          name: Interview Copilot AI Windows Release
+          generate_release_notes: true
+          files: |
+            dist-electron/*.exe
+            dist-electron/*.blockmap
+            dist-electron/latest.yml

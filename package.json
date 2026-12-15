@@ -1,0 +1,72 @@
+{
+  "name": "interview-copilot-ai",
+  "version": "1.0.0",
+  "description": "AI-powered Windows desktop & web interview preparation companion with Speech-to-Text, Screen OCR, OOP & CS modules, and Monaco Coding Workspace.",
+  "main": "electron/main.js",
+  "author": "SanskritiRaj <sanskritirajrathor@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:electron": "electron .",
+    "build:win": "npm run build:frontend && electron-builder --win",
+    "build:win:dir": "npm run build:frontend && electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.sanskritiraj.interviewcopilot",
+    "productName": "Interview Copilot AI",
+    "copyright": "Copyright © 2026 SanskritiRaj",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!__pycache__/**",
+          "!*.pyc",
+          "!.pytest_cache/**",
+          "!tests/**",
+          "!.venv/**"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Interview-Copilot-AI-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "Interview-Copilot-AI-Portable-${version}.${ext}"
+    }
+  }
+}
