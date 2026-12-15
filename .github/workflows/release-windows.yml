@@ -27,15 +27,14 @@ jobs:
           npm --prefix frontend install
 
       - name: Build Windows NSIS & Portable .exe
-        run: npm run build:win
+        run: npm run build:win -- --publish never
 
       - name: Publish Release Artifacts
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name == 'main' && 'v1.0.0' || github.ref_name }}
+          tag_name: ${{ github.ref_name == 'main' && 'v1.0.1' || github.ref_name }}
           name: Interview Copilot AI Windows Release
           generate_release_notes: true
           files: |
             dist-electron/*.exe
             dist-electron/*.blockmap
-            dist-electron/latest.yml
